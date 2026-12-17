@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengaturan - FINTRACK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body data-halaman="pengaturan">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu samping">
+      <div class="sidebar__atas">
+        <button type="button" class="sidebar__toggle" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="icon " data-icon="menu" aria-hidden="true"></span></button>
+        <a class="brand" href="index.html" aria-label="FINTRACK, ke Dashboard">
+          <span class="brand__logo"><span class="icon " data-icon="wallet" aria-hidden="true"></span></span>
+          <span class="brand__teks"><span class="brand__nama">FINTRACK</span><span class="brand__sub">Keuangan Pribadi</span></span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav">
+          <li><a class="nav__link" href="index.html" title="Dashboard"><span class="icon " data-icon="dashboard" aria-hidden="true"></span><span class="nav__label">Dashboard</span></a></li>
+          <li><a class="nav__link" href="transaksi.html" title="Transaksi"><span class="icon " data-icon="receipt" aria-hidden="true"></span><span class="nav__label">Transaksi</span></a></li>
+          <li><a class="nav__link" href="anggaran.html" title="Anggaran"><span class="icon " data-icon="pie" aria-hidden="true"></span><span class="nav__label">Anggaran</span></a></li>
+          <li><a class="nav__link" href="laporan.html" title="Laporan"><span class="icon " data-icon="bars" aria-hidden="true"></span><span class="nav__label">Laporan</span></a></li>
+          <li><a class="nav__link" href="target.html" title="Target Tabungan"><span class="icon " data-icon="piggy" aria-hidden="true"></span><span class="nav__label">Target Tabungan</span></a></li>
+          <li><a class="nav__link is-active" aria-current="page" href="pengaturan.html" title="Pengaturan"><span class="icon " data-icon="gear" aria-hidden="true"></span><span class="nav__label">Pengaturan</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar__bawah">
+        <button type="button" class="nav__link nav__link--keluar" data-aksi="keluar" title="Keluar"><span class="icon " data-icon="logout" aria-hidden="true"></span><span class="nav__label">Keluar</span></button>
+        <section class="periode" aria-label="Periode aktif">
+          <p class="periode__label">Periode Aktif</p>
+          <p class="periode__nilai" data-isi="periode">Desember 2026</p>
+          <p class="periode__catatan" data-isi="catatan-sidebar">Keuanganmu cukup sehat! Terus jaga ritmenya.</p>
+        </section>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="panelUtama">
+      <header class="page-header">
+        <div>
+          <h1>Pengaturan Akun</h1>
+          <p>Atur profil, preferensi notifikasi, dan kelola data keuanganmu.</p>
+        </div>
+      </header>
+
+      <form class="card kartu-form" id="formProfil" novalidate>
+        <h2 class="card__judul">Profil Pengguna</h2>
+        <div class="baris-dua">
+        <div class="field">
+          <label class="field__label" for="pgNama">Nama Lengkap</label>
+          <input class="field__input" id="pgNama" name="pgNama" type="text" placeholder="" autocomplete="off" maxlength="40">
+          <p class="field__error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pgEmail">Email</label>
+          <input class="field__input" id="pgEmail" name="pgEmail" type="email" placeholder="" autocomplete="off" >
+          <p class="field__error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pgSandi">Kata Sandi Baru</label>
+          <input class="field__input" id="pgSandi" name="pgSandi" type="password" placeholder="Kosongkan jika tidak diubah" autocomplete="off" autocomplete="new-password">
+          <p class="field__error" role="alert"></p>
+        </div>
+          <div class="field">
+            <label class="field__label" for="pgMataUang">Mata Uang</label>
+            <div class="pilih">
+              <select class="field__input" id="pgMataUang" name="pgMataUang"><option value="IDR">Rupiah Indonesia (Rp)</option></select>
+              <span class="icon " data-icon="chevronDown" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <div class="kartu-form__aksi"><button type="submit" class="btn btn--primary">Simpan Profil</button></div>
+      </form>
+
+      <section class="card kartu-form" aria-labelledby="judulNotif">
+        <h2 class="card__judul" id="judulNotif">Notifikasi &amp; Kategori</h2>
+        <ul class="pilihan__daftar">
+          <li class="pilihan">
+            <div><p class="pilihan__judul">Peringatan Anggaran Hampir Habis</p><p class="pilihan__ket">Beri tahu saat pemakaian kategori melewati 85%</p></div>
+            <label class="cek"><input type="checkbox" id="notifAnggaran" aria-label="Peringatan Anggaran Hampir Habis"><span class="cek__kotak"><span class="icon " data-icon="check" aria-hidden="true"></span></span></label>
+          </li>
+          <li class="pilihan">
+            <div><p class="pilihan__judul">Pengingat Catat Transaksi Harian</p><p class="pilihan__ket">Sapaan ramah setiap malam pukul 20.00 WIB</p></div>
+            <label class="cek"><input type="checkbox" id="notifHarian" aria-label="Pengingat Catat Transaksi Harian"><span class="cek__kotak"><span class="icon " data-icon="check" aria-hidden="true"></span></span></label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card card--muda kartu-sesi" aria-labelledby="judulSesi">
+        <div>
+          <h2 class="card__judul" id="judulSesi">Manajemen Data &amp; Sesi</h2>
+          <p class="kecil">Reset seluruh catatan keuangan atau keluar dari akunmu.</p>
+        </div>
+        <div class="kartu-sesi__aksi">
+          <button type="button" class="btn btn--garis" id="bukaReset">Reset Data Keuangan</button>
+          <button type="button" class="btn btn--primary" data-aksi="keluar">Keluar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="dialog" id="dialogReset" aria-labelledby="dialogResetJudul">
+    <div class="dialog__isi">
+      <h2 class="dialog__judul" id="dialogResetJudul">Reset Data Keuangan</h2>
+      <p class="dialog__teks" id="tombolResetYaTeks">Seluruh transaksi, anggaran, dan target tabungan akan dihapus.</p>
+      <div class="dialog__aksi">
+        <button type="button" class="btn btn--garis" data-tutup>Batal</button>
+        <button type="button" class="btn btn--primary" id="tombolResetYa">Reset</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

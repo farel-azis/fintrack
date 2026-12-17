@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 800" preserveAspectRatio="none" fill="none" stroke="#f2b6c6" stroke-width="1">
+  <path opacity=".6" d="M0 120C90 90 160 150 270 120S450 90 540 110"/>
+  <path opacity=".35" d="M0 140C90 110 160 170 270 140S450 110 540 130"/>
+  <path opacity=".6" d="M0 650C90 620 170 680 280 650S450 620 540 640"/>
+  <path opacity=".35" d="M0 672C90 642 170 702 280 672S450 642 540 662"/>
+</svg>

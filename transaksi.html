@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaksi - FINTRACK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body data-halaman="transaksi">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu samping">
+      <div class="sidebar__atas">
+        <button type="button" class="sidebar__toggle" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="icon " data-icon="menu" aria-hidden="true"></span></button>
+        <a class="brand" href="index.html" aria-label="FINTRACK, ke Dashboard">
+          <span class="brand__logo"><span class="icon " data-icon="wallet" aria-hidden="true"></span></span>
+          <span class="brand__teks"><span class="brand__nama">FINTRACK</span><span class="brand__sub">Keuangan Pribadi</span></span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav">
+          <li><a class="nav__link" href="index.html" title="Dashboard"><span class="icon " data-icon="dashboard" aria-hidden="true"></span><span class="nav__label">Dashboard</span></a></li>
+          <li><a class="nav__link is-active" aria-current="page" href="transaksi.html" title="Transaksi"><span class="icon " data-icon="receipt" aria-hidden="true"></span><span class="nav__label">Transaksi</span></a></li>
+          <li><a class="nav__link" href="anggaran.html" title="Anggaran"><span class="icon " data-icon="pie" aria-hidden="true"></span><span class="nav__label">Anggaran</span></a></li>
+          <li><a class="nav__link" href="laporan.html" title="Laporan"><span class="icon " data-icon="bars" aria-hidden="true"></span><span class="nav__label">Laporan</span></a></li>
+          <li><a class="nav__link" href="target.html" title="Target Tabungan"><span class="icon " data-icon="piggy" aria-hidden="true"></span><span class="nav__label">Target Tabungan</span></a></li>
+          <li><a class="nav__link" href="pengaturan.html" title="Pengaturan"><span class="icon " data-icon="gear" aria-hidden="true"></span><span class="nav__label">Pengaturan</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar__bawah">
+        <button type="button" class="nav__link nav__link--keluar" data-aksi="keluar" title="Keluar"><span class="icon " data-icon="logout" aria-hidden="true"></span><span class="nav__label">Keluar</span></button>
+        <section class="periode" aria-label="Periode aktif">
+          <p class="periode__label">Periode Aktif</p>
+          <p class="periode__nilai" data-isi="periode">Desember 2026</p>
+          <p class="periode__catatan" data-isi="catatan-sidebar">Keuanganmu cukup sehat! Terus jaga ritmenya.</p>
+        </section>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="panelUtama">
+      <header class="page-header">
+        <div>
+          <h1>Riwayat Transaksi</h1>
+          <p>Sekecil apa pun pengeluaran, tetap perlu dicatat. Bahkan es teh pun punya cerita.</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="bukaTransaksi"><span class="icon " data-icon="plusCircle" aria-hidden="true"></span>Catat Transaksi</button>
+      </header>
+
+      <form class="filter" id="formFilter" role="search" aria-label="Filter transaksi" onsubmit="return false">
+        <label class="filter__cari">
+          <span class="icon " data-icon="search" aria-hidden="true"></span>
+          <input type="search" id="cariTransaksi" placeholder="Cari nama transaksi atau catatan..." aria-label="Cari transaksi" autocomplete="off">
+        </label>
+        <label class="filter__pilih">
+          <select id="filterJenis" aria-label="Filter jenis">
+            <option value="">Semua Jenis</option>
+            <option value="masuk">Pemasukan</option>
+            <option value="keluar">Pengeluaran</option>
+          </select>
+          <span class="icon " data-icon="chevronDown" aria-hidden="true"></span>
+        </label>
+        <label class="filter__pilih">
+          <select id="filterKategori" aria-label="Filter kategori">
+            <option value="">Semua Kategori</option>
+          </select>
+          <span class="icon " data-icon="chevronDown" aria-hidden="true"></span>
+        </label>
+      </form>
+
+      <section class="card card--tabel" aria-label="Daftar transaksi">
+        <table class="tabel">
+          <caption class="sr-only">Riwayat transaksi</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tanggal</th>
+              <th scope="col">Transaksi</th>
+              <th scope="col">Kategori</th>
+              <th scope="col" class="rata-kanan">Nominal</th>
+              <th scope="col" class="rata-kanan">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="badanTransaksi"></tbody>
+        </table>
+        <p class="kosong" id="kosongTransaksi" hidden>Belum ada transaksi yang cocok.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="dialog" id="dialogTransaksi" aria-labelledby="dialogTransaksiJudul">
+    <form class="dialog__isi" id="formTransaksi" novalidate>
+      <h2 class="dialog__judul" id="dialogTransaksiJudul">Catat Transaksi</h2>
+        <div class="field">
+          <label class="field__label" for="txNama">Nama Transaksi</label>
+          <input class="field__input" id="txNama" name="txNama" type="text" placeholder="Contoh: Kopi Susu &amp; Roti Bakar" autocomplete="off" maxlength="40">
+          <p class="field__error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="txCatatan">Catatan</label>
+          <input class="field__input" id="txCatatan" name="txCatatan" type="text" placeholder="Contoh: Nugas pagi di kafe kampus" autocomplete="off" maxlength="60">
+          <p class="field__error" role="alert"></p>
+        </div>
+      <div class="baris-dua">
+        <div class="field">
+          <label class="field__label" for="txJenis">Jenis</label>
+          <select class="field__input" id="txJenis" name="txJenis"><option value="keluar">Pengeluaran</option><option value="masuk">Pemasukan</option></select>
+          <p class="field__error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="txKategori">Kategori</label>
+          <select class="field__input" id="txKategori" name="txKategori"></select>
+          <p class="field__error" role="alert"></p>
+        </div>
+      </div>
+      <div class="baris-dua">
+        <div class="field">
+          <label class="field__label" for="txNominal">Nominal (Rp)</label>
+          <input class="field__input" id="txNominal" name="txNominal" type="number" placeholder="0" autocomplete="off" min="1" step="1" inputmode="numeric">
+          <p class="field__error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="txTanggal">Tanggal</label>
+          <input class="field__input" id="txTanggal" name="txTanggal" type="date" placeholder="" autocomplete="off" >
+          <p class="field__error" role="alert"></p>
+        </div>
+      </div>
+      <div class="dialog__aksi">
+        <button type="button" class="btn btn--garis" data-tutup>Batal</button>
+        <button type="submit" class="btn btn--primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="dialogHapus" aria-labelledby="dialogHapusJudul">
+    <div class="dialog__isi">
+      <h2 class="dialog__judul" id="dialogHapusJudul">Hapus Transaksi</h2>
+      <p class="dialog__teks" id="tombolHapusYaTeks">Transaksi ini akan dihapus dari riwayat.</p>
+      <div class="dialog__aksi">
+        <button type="button" class="btn btn--garis" data-tutup>Batal</button>
+        <button type="button" class="btn btn--primary" id="tombolHapusYa">Hapus</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

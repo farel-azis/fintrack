@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan - FINTRACK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body data-halaman="laporan">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu samping">
+      <div class="sidebar__atas">
+        <button type="button" class="sidebar__toggle" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="icon " data-icon="menu" aria-hidden="true"></span></button>
+        <a class="brand" href="index.html" aria-label="FINTRACK, ke Dashboard">
+          <span class="brand__logo"><span class="icon " data-icon="wallet" aria-hidden="true"></span></span>
+          <span class="brand__teks"><span class="brand__nama">FINTRACK</span><span class="brand__sub">Keuangan Pribadi</span></span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav">
+          <li><a class="nav__link" href="index.html" title="Dashboard"><span class="icon " data-icon="dashboard" aria-hidden="true"></span><span class="nav__label">Dashboard</span></a></li>
+          <li><a class="nav__link" href="transaksi.html" title="Transaksi"><span class="icon " data-icon="receipt" aria-hidden="true"></span><span class="nav__label">Transaksi</span></a></li>
+          <li><a class="nav__link" href="anggaran.html" title="Anggaran"><span class="icon " data-icon="pie" aria-hidden="true"></span><span class="nav__label">Anggaran</span></a></li>
+          <li><a class="nav__link is-active" aria-current="page" href="laporan.html" title="Laporan"><span class="icon " data-icon="bars" aria-hidden="true"></span><span class="nav__label">Laporan</span></a></li>
+          <li><a class="nav__link" href="target.html" title="Target Tabungan"><span class="icon " data-icon="piggy" aria-hidden="true"></span><span class="nav__label">Target Tabungan</span></a></li>
+          <li><a class="nav__link" href="pengaturan.html" title="Pengaturan"><span class="icon " data-icon="gear" aria-hidden="true"></span><span class="nav__label">Pengaturan</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar__bawah">
+        <button type="button" class="nav__link nav__link--keluar" data-aksi="keluar" title="Keluar"><span class="icon " data-icon="logout" aria-hidden="true"></span><span class="nav__label">Keluar</span></button>
+        <section class="periode" aria-label="Periode aktif">
+          <p class="periode__label">Periode Aktif</p>
+          <p class="periode__nilai" data-isi="periode">Desember 2026</p>
+          <p class="periode__catatan" data-isi="catatan-sidebar">Keuanganmu cukup sehat! Terus jaga ritmenya.</p>
+        </section>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="panelUtama">
+      <header class="page-header">
+        <div>
+          <h1>Laporan Keuangan</h1>
+          <p>Cerita lengkap arus kas dan kebiasaan belanjamu secara visual.</p>
+        </div>
+        <div class="kepala-aksi">
+          <div class="segmen" role="group" aria-label="Rentang laporan">
+            <button type="button" class="segmen__tombol" data-rentang="harian" aria-pressed="false">Harian</button>
+            <button type="button" class="segmen__tombol" data-rentang="mingguan" aria-pressed="false">Mingguan</button>
+            <button type="button" class="segmen__tombol is-active" data-rentang="bulanan" aria-pressed="true">Bulanan</button>
+          </div>
+          <button type="button" class="btn btn--soft" id="ekspor"><span class="icon " data-icon="upload" aria-hidden="true"></span>Ekspor Laporan</button>
+        </div>
+      </header>
+
+      <section class="lap-ringkas" aria-label="Ringkasan laporan">
+        <article class="card card--stat">
+          <h2 class="card__label">Kategori Pengeluaran Tertinggi</h2>
+          <p class="card__nilai card__nilai--sedang" data-isi="kategori-tertinggi">Makanan dan Minuman</p>
+          <p class="card__catatan card__catatan--tebal" data-isi="kategori-nilai">Rp820.000 (42%)</p>
+        </article>
+        <article class="card card--stat">
+          <h2 class="card__label">Total Tabungan Terkumpul</h2>
+          <p class="card__nilai card__nilai--sedang" data-isi="tabungan">Rp3.300.000</p>
+          <p class="card__catatan" data-isi="tabungan-naik">Naik Rp450.000 dari bulan lalu</p>
+        </article>
+        <article class="card card--stat card--muda">
+          <h2 class="card__label">Saldo Bersih Bulan Ini</h2>
+          <p class="card__nilai card__nilai--sedang" data-isi="saldo-bersih">+Rp1.550.000</p>
+          <p class="card__catatan" data-isi="surplus">Surplus 44,3% dari pemasukan</p>
+        </article>
+      </section>
+
+      <section class="lap-isi" aria-label="Grafik dan analisis">
+        <article class="card card--tren">
+          <header>
+            <h2 class="card__judul" id="judulTren">Tren Keuangan Bulanan</h2>
+            <p class="kecil" id="subTren">Perbandingan pemasukan dan pengeluaran sepanjang semester</p>
+          </header>
+          <div class="tren" id="grafikTren" role="img" aria-label="Grafik garis pemasukan dan pengeluaran"></div>
+          <div class="tren__label" id="labelTren"></div>
+        </article>
+        <article class="card card--muda card--analisis">
+          <header class="analisis__kepala">
+            <span class="bulat bulat--putih"><span class="icon " data-icon="lightbulb" aria-hidden="true"></span></span>
+            <div>
+              <h2 class="card__judul">Analisis Kebiasaan Keuangan</h2>
+              <p class="kecil">Berdasarkan catatan transaksimu</p>
+            </div>
+          </header>
+          <ul class="analisis" id="daftarAnalisis"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>

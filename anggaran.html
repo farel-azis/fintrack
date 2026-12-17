@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anggaran - FINTRACK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body data-halaman="anggaran">
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu samping">
+      <div class="sidebar__atas">
+        <button type="button" class="sidebar__toggle" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="icon " data-icon="menu" aria-hidden="true"></span></button>
+        <a class="brand" href="index.html" aria-label="FINTRACK, ke Dashboard">
+          <span class="brand__logo"><span class="icon " data-icon="wallet" aria-hidden="true"></span></span>
+          <span class="brand__teks"><span class="brand__nama">FINTRACK</span><span class="brand__sub">Keuangan Pribadi</span></span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav">
+          <li><a class="nav__link" href="index.html" title="Dashboard"><span class="icon " data-icon="dashboard" aria-hidden="true"></span><span class="nav__label">Dashboard</span></a></li>
+          <li><a class="nav__link" href="transaksi.html" title="Transaksi"><span class="icon " data-icon="receipt" aria-hidden="true"></span><span class="nav__label">Transaksi</span></a></li>
+          <li><a class="nav__link is-active" aria-current="page" href="anggaran.html" title="Anggaran"><span class="icon " data-icon="pie" aria-hidden="true"></span><span class="nav__label">Anggaran</span></a></li>
+          <li><a class="nav__link" href="laporan.html" title="Laporan"><span class="icon " data-icon="bars" aria-hidden="true"></span><span class="nav__label">Laporan</span></a></li>
+          <li><a class="nav__link" href="target.html" title="Target Tabungan"><span class="icon " data-icon="piggy" aria-hidden="true"></span><span class="nav__label">Target Tabungan</span></a></li>
+          <li><a class="nav__link" href="pengaturan.html" title="Pengaturan"><span class="icon " data-icon="gear" aria-hidden="true"></span><span class="nav__label">Pengaturan</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar__bawah">
+        <button type="button" class="nav__link nav__link--keluar" data-aksi="keluar" title="Keluar"><span class="icon " data-icon="logout" aria-hidden="true"></span><span class="nav__label">Keluar</span></button>
+        <section class="periode" aria-label="Periode aktif">
+          <p class="periode__label">Periode Aktif</p>
+          <p class="periode__nilai" data-isi="periode">Desember 2026</p>
+          <p class="periode__catatan" data-isi="catatan-sidebar">Keuanganmu cukup sehat! Terus jaga ritmenya.</p>
+        </section>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="panelUtama">
+      <header class="page-header">
+        <div>
+          <h1>Anggaran Bulanan</h1>
+          <p>Atur batas belanja tiap kategori agar saldo tetap aman sampai akhir bulan.</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="bukaAnggaran"><span class="icon " data-icon="plusCircle" aria-hidden="true"></span>Buat Anggaran</button>
+      </header>
+
+      <section class="ang-ringkas" aria-label="Ringkasan anggaran">
+        <article class="card card--stat">
+          <h2 class="card__label">Total Anggaran</h2>
+          <p class="card__nilai" data-isi="total-anggaran">Rp2.500.000</p>
+          <p class="card__catatan" data-isi="jumlah-kategori">6 kategori aktif bulan ini</p>
+        </article>
+        <article class="card card--stat">
+          <h2 class="card__label">Anggaran Terpakai</h2>
+          <p class="card__nilai" data-isi="anggaran-terpakai">Rp1.950.000</p>
+          <p class="card__catatan" data-isi="persen-terpakai">78% dari batas bulanan</p>
+        </article>
+        <article class="card card--stat card--muda">
+          <h2 class="card__label">Sisa Anggaran</h2>
+          <p class="card__nilai" data-isi="sisa-anggaran">Rp550.000</p>
+          <p class="card__catatan" data-isi="sisa-hari">Cukup untuk 16 hari ke depan</p>
+        </article>
+      </section>
+
+      <section class="simulasi" aria-labelledby="judulSimulasi">
+        <div class="simulasi__kiri">
+          <span class="lencana lencana--muda">Simulasi Anggaran</span>
+          <h2 id="judulSimulasi">Bagaimana jika pengeluaran jajan dikurangi?</h2>
+          <p>Geser nominal penghematan di bawah ini untuk melihat dampaknya pada sisa anggaranmu bulan ini.</p>
+          <div class="geser">
+            <input type="range" id="geserHemat" min="0" max="500000" step="10000" value="100000" aria-label="Nominal penghematan">
+            <output for="geserHemat" id="nilaiHemat">Rp100.000</output>
+          </div>
+        </div>
+        <div class="simulasi__hasil">
+          <p class="kecil">Estimasi Sisa Anggaran Baru</p>
+          <p class="simulasi__nilai" data-isi="estimasi">Rp650.000</p>
+          <p class="simulasi__catatan" data-isi="estimasi-catatan">Kamu bisa menambah tabungan Rp100.000 lebih banyak bulan ini!</p>
+        </div>
+      </section>
+
+      <section class="ang-daftar" id="daftarAnggaran" aria-label="Anggaran per kategori"></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="dialog" id="dialogAnggaran" aria-labelledby="dialogAnggaranJudul">
+    <form class="dialog__isi" id="formAnggaran" novalidate>
+      <h2 class="dialog__judul" id="dialogAnggaranJudul">Buat Anggaran</h2>
+        <div class="field">
+          <label class="field__label" for="angKategori">Kategori</label>
+          <input class="field__input" id="angKategori" name="angKategori" type="text" placeholder="Contoh: Makanan dan Minuman" autocomplete="off" maxlength="30" list="daftarKategori">
+          <p class="field__error" role="alert"></p>
+        </div>
+      <datalist id="daftarKategori"></datalist>
+        <div class="field">
+          <label class="field__label" for="angBatas">Batas Bulanan (Rp)</label>
+          <input class="field__input" id="angBatas" name="angBatas" type="number" placeholder="0" autocomplete="off" min="1" step="1" inputmode="numeric">
+          <p class="field__error" role="alert"></p>
+        </div>
+      <div class="dialog__aksi">
+        <button type="button" class="btn btn--garis" data-tutup>Batal</button>
+        <button type="submit" class="btn btn--primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

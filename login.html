@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - FINTRACK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="auth" data-halaman="login">
+  <div class="auth__tata">
+    <aside class="auth__hero" aria-label="Pengantar FINTRACK">
+      <a class="brand" href="login.html" aria-label="FINTRACK">
+        <span class="brand__logo"><span class="icon " data-icon="wallet" aria-hidden="true"></span></span>
+        <span class="brand__teks"><span class="brand__nama">FINTRACK</span><span class="brand__sub">Keuangan Pribadi</span></span>
+      </a>
+      <figure class="auth__foto"><img src="assets/uang-rupiah.jpg" alt="Lembaran uang rupiah" width="800" height="500"></figure>
+      <div class="auth__naskah">
+        <h2 class="auth__judul">Kelola Uangmu,<br>Wujudkan Rencanamu.</h2>
+        <p class="auth__teks">Teman santai untuk mencatat pemasukan, menjaga anggaran jajan, dan merayakan setiap target tabunganmu tanpa rasa dihakimi.</p>
+      </div>
+      <p class="auth__kutipan"><span class="maskot__ikon"><span class="icon " data-icon="mascot" aria-hidden="true"></span></span>"Pelan-pelan saja, yang penting saldo tidak cuma numpang lewat."</p>
+    </aside>
+    <main class="auth__panel">
+      <article class="auth__kartu">
+        <span class="lencana lencana--muda">Selamat Datang Kembali</span>
+        <h1>Masuk ke FINTRACK</h1>
+        <p class="auth__sub">Yuk, lanjutkan cerita keuanganmu hari ini.</p>
+        <form id="formMasuk" novalidate>
+          <div class="field">
+            <label class="field__label" for="masukEmail">Email</label>
+            <div class="input">
+              <span class="icon " data-icon="mail" aria-hidden="true"></span>
+              <input id="masukEmail" name="masukEmail" type="email" placeholder="nama@email.com" autocomplete="username" value="nadia.putri@mahasiswa.id">
+            </div>
+            <p class="field__error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="masukSandi">Kata Sandi</label>
+            <div class="input">
+              <span class="icon " data-icon="lock" aria-hidden="true"></span>
+              <input id="masukSandi" name="masukSandi" type="password" placeholder="Kata sandi" autocomplete="current-password" value="fintrack2026"><button type="button" class="input__mata" data-mata="masukSandi" aria-label="Tampilkan kata sandi"><span class="icon " data-icon="eye" aria-hidden="true"></span></button>
+            </div>
+            <p class="field__error" role="alert"></p>
+          </div>
+          <div class="auth__opsi">
+            <label class="cek cek--bulat"><input type="checkbox" id="ingatSaya" checked><span class="cek__kotak"><span class="icon " data-icon="check" aria-hidden="true"></span></span><span>Ingat saya</span></label>
+            <button type="button" class="link" id="bukaLupa">Lupa kata sandi?</button>
+          </div>
+          <p class="form__pesan" id="pesanMasuk" role="alert"></p>
+          <button type="submit" class="btn btn--primary btn--blok">Masuk ke FINTRACK<span class="icon " data-icon="arrowRight" aria-hidden="true"></span></button>
+        </form>
+        <p class="auth__alih">Belum punya akun? <a href="daftar.html">Daftar sekarang</a></p>
+      </article>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="dialog" id="dialogLupa" aria-labelledby="dialogLupaJudul">
+    <form class="dialog__isi" id="formLupa" novalidate>
+      <h2 class="dialog__judul" id="dialogLupaJudul">Atur Ulang Kata Sandi</h2>
+        <div class="field">
+          <label class="field__label" for="lupaEmail">Email</label>
+          <input class="field__input" id="lupaEmail" name="lupaEmail" type="email" placeholder="nadia@mahasiswa.id" autocomplete="off" >
+          <p class="field__error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="lupaSandi">Kata Sandi Baru</label>
+          <input class="field__input" id="lupaSandi" name="lupaSandi" type="password" placeholder="Minimal 8 karakter" autocomplete="off" autocomplete="new-password">
+          <p class="field__error" role="alert"></p>
+        </div>
+      <div class="dialog__aksi">
+        <button type="button" class="btn btn--garis" data-tutup>Batal</button>
+        <button type="submit" class="btn btn--primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

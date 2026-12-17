@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar - FINTRACK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="auth" data-halaman="daftar">
+  <div class="auth__tata">
+    <aside class="auth__hero" aria-label="Pengantar FINTRACK">
+      <a class="brand" href="login.html" aria-label="FINTRACK">
+        <span class="brand__logo"><span class="icon " data-icon="wallet" aria-hidden="true"></span></span>
+        <span class="brand__teks"><span class="brand__nama">FINTRACK</span><span class="brand__sub">Keuangan Pribadi</span></span>
+      </a>
+      <figure class="auth__foto"><img src="assets/uang-rupiah.jpg" alt="Lembaran uang rupiah" width="800" height="500"></figure>
+      <div class="auth__naskah">
+        <h2 class="auth__judul">Kelola Uangmu,<br>Wujudkan Rencanamu.</h2>
+        <p class="auth__teks">Mulai langkah kecil hari ini. Catat jajan es teh, atur anggaran bulanan, dan pantau tabungan impianmu dalam satu tempat.</p>
+      </div>
+      <p class="auth__kutipan"><span class="maskot__ikon"><span class="icon " data-icon="mascot" aria-hidden="true"></span></span>"Mengatur uang memang tidak mudah, tapi kamu sudah memulainya. Itu keren!"</p>
+    </aside>
+    <main class="auth__panel">
+      <article class="auth__kartu">
+        <span class="lencana lencana--muda">Akun Baru Gratis</span>
+        <h1>Daftar Akun FINTRACK</h1>
+        <p class="auth__sub">Cuma butuh satu menit untuk mulai berteman dengan keuanganmu.</p>
+        <form id="formDaftar" novalidate>
+          <div class="field">
+            <label class="field__label" for="daftarNama">Nama Lengkap</label>
+            <div class="input input--polos"><input id="daftarNama" name="daftarNama" type="text" placeholder="Contoh: Nadia Putri" autocomplete="name" maxlength="40"></div>
+            <p class="field__error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="daftarEmail">Email</label>
+            <div class="input">
+              <span class="icon " data-icon="mail" aria-hidden="true"></span>
+              <input id="daftarEmail" name="daftarEmail" type="email" placeholder="nadia@mahasiswa.id" autocomplete="email">
+            </div>
+            <p class="field__error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="daftarSandi">Kata Sandi</label>
+            <div class="input">
+              <span class="icon " data-icon="lock" aria-hidden="true"></span>
+              <input id="daftarSandi" name="daftarSandi" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password"><button type="button" class="input__mata" data-mata="daftarSandi" aria-label="Tampilkan kata sandi"><span class="icon " data-icon="eye" aria-hidden="true"></span></button>
+            </div>
+            <p class="field__error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="daftarUlang">Konfirmasi Kata Sandi</label>
+            <div class="input">
+              <span class="icon " data-icon="shield" aria-hidden="true"></span>
+              <input id="daftarUlang" name="daftarUlang" type="password" placeholder="Ulangi kata sandi" autocomplete="new-password">
+            </div>
+            <p class="field__error" role="alert"></p>
+          </div>
+          <p class="form__pesan" id="pesanDaftar" role="alert"></p>
+          <button type="submit" class="btn btn--primary btn--blok">Buat Akun FINTRACK<span class="icon " data-icon="arrowRight" aria-hidden="true"></span></button>
+        </form>
+        <p class="auth__alih">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+      </article>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>
